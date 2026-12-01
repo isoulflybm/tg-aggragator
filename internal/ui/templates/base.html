@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} - TG Aggregator</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f5f6fa;color:#222}
+nav{background:#1f2937;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center}
+nav a{color:#fff;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.container{max-width:1100px;margin:24px auto;padding:0 20px}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:20px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left}
+th{background:#f0f0f0}
+.btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;border:none;cursor:pointer;font-size:14px}
+.btn.danger{background:#dc2626}
+.btn.secondary{background:#6b7280}
+input,select,textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;margin:4px 0 12px}
+label{font-weight:600;font-size:14px}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:16px}
+.flash.ok{background:#dcfce7;color:#166534}
+.flash.err{background:#fee2e2;color:#991b1b}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+small.hint{color:#666;font-size:12px}
+</style>
+</head>
+<body>
+<nav>
+  <strong>TG Aggregator</strong>
+  <a href="/">Dashboard</a>
+  <a href="/admin/sources">Sources</a>
+  <a href="/admin/targets">Targets</a>
+  <a href="/admin/publications">Publications</a>
+  <a href="/admin/items">Items</a>
+  <a href="/admin/posts">Posts</a>
+  <a href="/admin/users">Users</a>
+  <span style="margin-left:auto">
+    {{if .User}}<span>{{.User.Username}}</span> <a href="/logout">Logout</a>{{else}}<a href="/login">Login</a>{{end}}
+  </span>
+</nav>
+<div class="container">
+  {{if .Flash}}<div class="flash {{.FlashType}}">{{.Flash}}</div>{{end}}
+  {{template "content" .}}
+</div>
+</body>
+</html>

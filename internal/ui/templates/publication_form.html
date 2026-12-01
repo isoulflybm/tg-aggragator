@@ -1,0 +1,33 @@
+{{define "content"}}
+<div class="card">
+  <h2>Новая публикация</h2>
+  <form method="POST" action="/admin/publications" enctype="multipart/form-data">
+    <label>Источник (manual)</label>
+    <select name="source_id">
+      {{range .Sources}}
+      <option value="{{.ID}}" {{if eq $.SelectedSource .ID}}selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+    <label>Заголовок</label>
+    <input name="title" required>
+    <label>Текст</label>
+    <textarea name="content" rows="6"></textarea>
+    <label>Картинки по ссылке (по одной на строку)</label>
+    <textarea name="image_urls" rows="3"></textarea>
+    <label>Загрузить картинки с компьютера</label>
+    <input type="file" name="images" multiple accept="image/*">
+    <label>Видео по ссылке (по одной на строку)</label>
+    <textarea name="video_urls" rows="3"></textarea>
+    <label>Целевые каналы (если не выбраны — из источника)</label>
+    <select name="targets" multiple size="6">
+      {{range .Targets}}
+      <option value="{{.ID}}">{{.Name}}</option>
+      {{end}}
+    </select>
+    <small class="hint">Для выбора нескольких каналов удерживайте Ctrl (Cmd на Mac) и кликайте.</small>
+    <br>
+    <button class="btn" type="submit">Опубликовать (в очередь)</button>
+    <a class="btn secondary" href="/admin/publications">Отмена</a>
+  </form>
+</div>
+{{end}}

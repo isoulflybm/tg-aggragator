@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="card">
+  <h2>Recent items</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Source</th><th>Title</th><th>URL</th><th>Collected</th></tr></thead>
+    <tbody>
+    {{range .Items}}
+    <tr>
+      <td>{{.ID}}</td>
+      <td>{{.SourceID}}</td>
+      <td>{{.Title}}</td>
+      <td><a href="{{.URL}}" target="_blank">{{.URL}}</a></td>
+      <td>{{.CollectedAt}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

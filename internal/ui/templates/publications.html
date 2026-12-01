@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="card">
+  <h2>Ручные публикации</h2>
+  <a class="btn" href="/admin/publications/new">Новая публикация</a>
+  <table>
+    <thead><tr><th>ID</th><th>Source</th><th>Title</th><th>Collected</th></tr></thead>
+    <tbody>
+    {{range .Items}}
+    <tr>
+      <td>{{.ID}}</td>
+      <td>{{.SourceID}}</td>
+      <td>{{.Title}}</td>
+      <td>{{.CollectedAt}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

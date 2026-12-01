@@ -1,0 +1,15 @@
+{{define "content"}}
+<div class="card">
+  <h2>{{if .Target.ID}}Edit target{{else}}New target{{end}}</h2>
+  <form method="POST" action="{{if .Target.ID}}/admin/targets/{{.Target.ID}}{{else}}/admin/targets{{end}}">
+    <label>Name</label>
+    <input name="name" value="{{.Target.Name}}" required>
+    <label>Bot token</label>
+    <input name="bot_token" value="{{.Target.BotToken}}" required>
+    <label>Channel ID (@channel or -100...)</label>
+    <input name="channel_id" value="{{.Target.ChannelID}}" required>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" href="/admin/targets">Cancel</a>
+  </form>
+</div>
+{{end}}

@@ -1,0 +1,15 @@
+{{define "content"}}
+<div class="card">
+  <h2>New user</h2>
+  <form method="POST" action="/admin/users">
+    <label>Username</label>
+    <input name="username" required>
+    <label>Password</label>
+    <input name="password" type="password" required>
+    <label><input type="checkbox" name="is_admin" value="1" style="width:auto"> Admin</label>
+    <br>
+    <button class="btn" type="submit">Create</button>
+    <a class="btn secondary" href="/admin/users">Cancel</a>
+  </form>
+</div>
+{{end}}

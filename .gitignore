@@ -1,0 +1,4 @@
+*.db
+*.db-*
+bin/
+tg_aggregator

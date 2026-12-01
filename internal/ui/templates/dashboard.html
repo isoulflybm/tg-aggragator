@@ -1,0 +1,13 @@
+{{define "content"}}
+<div class="card">
+  <h2>Dashboard</h2>
+  <p>Sources: {{.SourcesCount}} | Targets: {{.TargetsCount}} | Items: {{.ItemsCount}} | Users: {{.UsersCount}}</p>
+  <p>
+    <a class="btn" href="/admin/sources/new">Add source</a>
+    <a class="btn secondary" href="/admin/targets/new">Add target</a>
+    <form method="POST" action="/admin/collect" style="display:inline"><button class="btn" type="submit">Collect now</button></form>
+    <form method="POST" action="/admin/publish" style="display:inline"><button class="btn secondary" type="submit">Publish now</button></form>
+    <form method="POST" action="/admin/retry" style="display:inline"><button class="btn secondary" type="submit">Retry failed</button></form>
+  </p>
+</div>
+{{end}}

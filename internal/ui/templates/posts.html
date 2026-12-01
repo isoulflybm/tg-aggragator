@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="card">
+  <h2>Posts</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Target</th><th>Status</th><th>Error</th><th>Posted at</th></tr></thead>
+    <tbody>
+    {{range .Posts}}
+    <tr>
+      <td>{{.ItemTitle}}</td>
+      <td>{{.TargetName}}</td>
+      <td>{{.Status}}</td>
+      <td>{{.Error}}</td>
+      <td>{{if .PostedAt}}{{.PostedAt}}{{else}}-{{end}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

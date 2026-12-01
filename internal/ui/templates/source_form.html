@@ -1,0 +1,44 @@
+{{define "content"}}
+<div class="card">
+  <h2>{{if .Source.ID}}Edit source{{else}}New source{{end}}</h2>
+  <form method="POST" action="{{if .Source.ID}}/admin/sources/{{.Source.ID}}{{else}}/admin/sources{{end}}">
+    <label>Name</label>
+    <input name="name" value="{{.Source.Name}}" required>
+    <div class="form-row">
+      <div>
+        <label>Type</label>
+        <select name="type">
+          <option value="rss" {{if eq .Source.Type "rss"}}selected{{end}}>RSS</option>
+          <option value="telegram" {{if eq .Source.Type "telegram"}}selected{{end}}>Telegram channel</option>
+          <option value="web" {{if eq .Source.Type "web"}}selected{{end}}>Web page</option>
+          <option value="manual" {{if eq .Source.Type "manual"}}selected{{end}}>Manual (ручные публикации)</option>
+        </select>
+      </div>
+      <div>
+        <label>Target mode</label>
+        <select name="target_mode">
+          <option value="all" {{if eq .Source.TargetMode "all"}}selected{{end}}>All targets</option>
+          <option value="selected" {{if eq .Source.TargetMode "selected"}}selected{{end}}>Selected targets</option>
+        </select>
+      </div>
+    </div>
+    <label>Location (URL or @channel)</label>
+    <input name="location" value="{{.Source.Location}}">
+    <label>Include keywords (comma)</label>
+    <input name="include_keywords" value="{{.Source.IncludeKeywords}}">
+    <label>Exclude keywords (comma)</label>
+    <input name="exclude_keywords" value="{{.Source.ExcludeKeywords}}">
+    <label>Targets (if selected)</label>
+    <select name="targets" multiple size="6">
+      {{range .Targets}}
+      <option value="{{.ID}}" {{if contains $.Source.Targets .ID}}selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+    <small class="hint">Для выбора нескольких каналов удерживайте Ctrl (Cmd на Mac) и кликайте. Shift — выделение диапазона.</small>
+    <label><input type="checkbox" name="enabled" value="1" {{if .Source.Enabled}}checked{{end}} style="width:auto"> Enabled</label>
+    <br>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" href="/admin/sources">Cancel</a>
+  </form>
+</div>
+{{end}}
